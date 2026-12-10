@@ -121,7 +121,7 @@ Je t'envoie la photo (ou la description) d'un repas. Estime ce qu'il contient, l
 Utilise en priorité les aliments de mon catalogue (avec leur id). Si un aliment n'y est pas, ajoute-le dans "newIngredients" avec ses valeurs pour 100 g.
 
 Voici le catalogue exact des aliments enregistrés dans mon application Bloom :
-$catalogLines
+${catalogLines.ifBlank { "(aucun aliment enregistré pour l'instant)" }}
 
 Génère-moi mon repas ou mes nouveaux aliments au format JSON strict suivant :
 - "moment" : "Petit-déj", "Midi", "Collation" ou "Soir"
@@ -726,27 +726,13 @@ fun MealCodeEditorDialog(
                             text = """
 Comment faire :
 1. Appuie sur « Copier le prompt IA » en haut.
-2. Colle-le dans ChatGPT ou Claude avec la photo de ton repas.
-3. Copie la réponse, reviens ici et appuie sur « Coller ».
-
-Exemple de réponse :
-{
-  "name": "Porridge Whey",
-  "moment": "Petit-déj",
-  "favorite": true,
-  "mode": "DAY",
-  "baseMacros": { "kcal": 0, "prot": 0.0, "carbs": 0.0, "fat": 0.0 },
-  "ingredients": [
-    { "id": "ing_oats", "quantity": 70 },
-    { "id": "ing_whey", "quantity": 30 },
-    { "id": "ing_milk_semi", "quantity": 200 }
-  ]
-}
+2. Colle-le dans Claude ou Gemini avec la photo de ton repas.
+3. Copie sa réponse, reviens ici et appuie sur « Coller ».
+4. Vérifie l'aperçu, puis appuie sur « Appliquer ».
                             """.trimIndent(),
-                            color = AppColors.TextSecondary.copy(alpha = 0.45f),
-                            fontSize = 12.sp,
-                            fontFamily = FontFamily.Monospace,
-                            lineHeight = 17.sp
+                            color = AppColors.TextSecondary,
+                            fontSize = 14.sp,
+                            lineHeight = 21.sp
                         )
                     }
 

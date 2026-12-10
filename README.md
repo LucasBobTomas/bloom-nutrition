@@ -18,7 +18,7 @@ Les thèmes de couleur se choisissent sur la même page. Tu peux aussi créer le
 
 Le bouton + de l'onglet Nutrition ouvre l'ajout d'un repas. Tu peux entrer les macros à la main ou composer le repas avec des aliments. Quand tu crées un aliment, tu peux scanner son code-barres : les valeurs viennent d'Open Food Facts.
 
-Pour aller plus vite avec une IA, appuie sur { } dans l'écran d'ajout, puis sur « Copier le prompt IA ». Colle ce texte dans ChatGPT ou Claude avec la photo de ton repas. L'IA répond avec un bloc de texte : copie-le, reviens dans l'appli et appuie sur Coller. Le repas se remplit, tu vérifies et tu enregistres.
+Pour aller plus vite avec une IA, appuie sur { } dans l'écran d'ajout, puis sur « Copier le prompt IA ». Colle ce texte dans Claude ou Gemini avec la photo de ton repas. L'IA répond avec un bloc de texte : copie-le, reviens dans l'appli et appuie sur Coller. Le repas se remplit, tu vérifies et tu enregistres.
 
 ## Graphes
 

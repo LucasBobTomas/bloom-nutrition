@@ -15,8 +15,8 @@ android {
         applicationId = "app.bloom.nutrition"
         minSdk = 30
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -76,6 +76,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     // Scanner de code-barres fourni par Google Play services (pas de permission caméra)
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+    // Téléchargement à la demande du module scanner (appli installée hors du Play Store)
+    implementation("com.google.android.gms:play-services-base:18.5.0")
     // Play services tire une très vieille version de fragment (1.0.0) : on impose une version récente
     implementation("androidx.fragment:fragment-ktx:1.8.9")
 }

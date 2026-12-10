@@ -56,7 +56,7 @@ fun AddMealSheetScreen(
     targets: DailyTargets = DailyTargets(),
     initialFavorite: Meal? = null,
     isEditingLoggedMeal: Boolean = false,
-    ingredientsCatalog: List<IngredientRef> = DefaultIngredientsCatalog,
+    ingredientsCatalog: List<IngredientRef> = emptyList(),
     onUpdateIngredientsCatalog: (List<IngredientRef>) -> Unit = {},
     onAddMealToDay: (Meal, Boolean) -> Unit,
     onSaveOnlyAsFavorite: (Meal) -> Unit,
@@ -977,7 +977,8 @@ fun AddMealSheetScreen(
                         }
                     }
                 },
-                onError = { msg -> scanStatus = msg }
+                onError = { msg -> scanStatus = msg },
+                onStatus = { msg -> scanStatus = msg.ifBlank { null } }
             )
         }
 

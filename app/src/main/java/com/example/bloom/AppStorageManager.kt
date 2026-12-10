@@ -88,9 +88,25 @@ object AppStorageManager {
         prefs(context).edit().putString(KEY_INGREDIENTS, arr.toString()).apply()
     }
 
-    fun loadIngredientsCatalog(context: Context): List<IngredientRef> {
+    /**
+     * La v1.0 démarrait avec des aliments de base. On les retire une seule fois,
+     * seulement s'ils n'ont pas été modifiés : les aliments créés par l'utilisateur restent.
+     */
+    private fun removeUntouchedDefaultIngredientsOnce(context: Context, list: List<IngredientRef>): List<IngredientRef> {
+        val flag = "default_ingredients_removed_v1"
+        if (prefs(context).getBoolean(flag, false)) return list
+        val cleaned = list.filterNot { it in DefaultIngredientsCatalog }
+        prefs(context).edit().putBoolean(flag, true).apply()
+        return cleaned
+    }
+
+    fun loadIngredientsCatalog(context: Context): List<IngredientRef> = removeUntouchedDefaultIngredientsOnce(
+        context, loadIngredientsCatalogRaw(context)
+    )
+
+    private fun loadIngredientsCatalogRaw(context: Context): List<IngredientRef> {
         val raw =
-            prefs(context).getString(KEY_INGREDIENTS, null) ?: return DefaultIngredientsCatalog
+            prefs(context).getString(KEY_INGREDIENTS, null) ?: return emptyList()
         return parseListKeepingRaw(context, KEY_INGREDIENTS, raw) { o, _ ->
             IngredientRef(
                 id = o.optString("id", UUID.randomUUID().toString()),
@@ -102,7 +118,7 @@ object AppStorageManager {
                 carbs = o.optDouble("carbs", 0.0),
                 fat = o.optDouble("fat", 0.0)
             )
-        }.ifEmpty { DefaultIngredientsCatalog }
+        }
     }
 
     private fun mealsToJson(meals: List<Meal>): JSONArray {

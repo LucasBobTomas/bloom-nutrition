@@ -1,6 +1,10 @@
 package com.example.bloom
 
 import android.content.Context
+import com.google.android.gms.common.moduleinstall.InstallStatusListener
+import com.google.android.gms.common.moduleinstall.ModuleInstall
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
+import com.google.android.gms.common.moduleinstall.ModuleInstallStatusUpdate
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
@@ -32,8 +36,16 @@ object BarcodeFoodLookup {
     /**
      * Ouvre le scanner de Google Play services (aucune permission caméra à gérer)
      * et renvoie le code lu, ou null si l'utilisateur annule.
+     *
+     * Installée hors du Play Store, l'appli n'a pas encore le module du scanner :
+     * on demande d'abord à Play services de le télécharger, puis on lance le scan.
      */
-    fun startScan(context: Context, onResult: (String?) -> Unit, onError: (String) -> Unit) {
+    fun startScan(
+        context: Context,
+        onResult: (String?) -> Unit,
+        onError: (String) -> Unit,
+        onStatus: (String) -> Unit = {}
+    ) {
         val options = GmsBarcodeScannerOptions.Builder()
             .setBarcodeFormats(
                 Barcode.FORMAT_EAN_13,
@@ -43,11 +55,57 @@ object BarcodeFoodLookup {
             )
             .enableAutoZoom()
             .build()
-        GmsBarcodeScanning.getClient(context, options)
-            .startScan()
-            .addOnSuccessListener { barcode -> onResult(barcode.rawValue) }
-            .addOnCanceledListener { onResult(null) }
-            .addOnFailureListener { e -> onError(e.message ?: "Scanner indisponible") }
+        val scanner = GmsBarcodeScanning.getClient(context, options)
+
+        fun launchScan() {
+            scanner.startScan()
+                .addOnSuccessListener { barcode -> onResult(barcode.rawValue) }
+                .addOnCanceledListener { onResult(null) }
+                .addOnFailureListener { e -> onError("Scanner indisponible : ${e.message ?: "erreur inconnue"}") }
+        }
+
+        val moduleInstall = ModuleInstall.getClient(context)
+        moduleInstall.areModulesAvailable(scanner)
+            .addOnSuccessListener { availability ->
+                if (availability.areModulesAvailable()) {
+                    launchScan()
+                    return@addOnSuccessListener
+                }
+                onStatus("Téléchargement du scanner…")
+                lateinit var listener: InstallStatusListener
+                listener = InstallStatusListener { update ->
+                    when (update.installState) {
+                        ModuleInstallStatusUpdate.InstallState.STATE_COMPLETED -> {
+                            moduleInstall.unregisterListener(listener)
+                            onStatus("")
+                            launchScan()
+                        }
+                        ModuleInstallStatusUpdate.InstallState.STATE_FAILED,
+                        ModuleInstallStatusUpdate.InstallState.STATE_CANCELED -> {
+                            moduleInstall.unregisterListener(listener)
+                            onError("Le scanner n'a pas pu être téléchargé. Vérifie ta connexion et réessaie.")
+                        }
+                        else -> Unit
+                    }
+                }
+                val request = ModuleInstallRequest.newBuilder()
+                    .addApi(scanner)
+                    .setListener(listener)
+                    .build()
+                moduleInstall.installModules(request)
+                    .addOnSuccessListener { response ->
+                        if (response.areModulesAlreadyInstalled()) {
+                            moduleInstall.unregisterListener(listener)
+                            onStatus("")
+                            launchScan()
+                        }
+                    }
+                    .addOnFailureListener { e ->
+                        moduleInstall.unregisterListener(listener)
+                        onError("Scanner indisponible : ${e.message ?: "Google Play services manquant"}")
+                    }
+            }
+            .addOnFailureListener { launchScan() }
     }
 
     /** Cherche le produit dans Open Food Facts (base publique et gratuite). */
