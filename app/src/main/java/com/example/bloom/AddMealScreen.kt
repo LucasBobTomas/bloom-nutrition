@@ -415,7 +415,8 @@ fun AddMealSheetScreen(
                         }
                     }
 
-                    Row(
+                    // Bandeau « Reste jour » : seulement pour les objectifs que la personne a fixés
+                    if (!targets.isEmpty) Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
@@ -425,33 +426,27 @@ fun AddMealSheetScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (targets.isEmpty) "TOTAL JOUR" else "RESTE JOUR",
+                            text = "RESTE JOUR",
                             color = AppColors.TextSecondary,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.ExtraBold,
                             letterSpacing = 0.8.sp
                         )
 
-                        if (targets.isEmpty) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            // Sans objectif : on affiche simplement le total de la journée avec ce repas
-                            RemainingChip(value = "${abs(remKcal)} kcal", color = AppColors.KcalGreen)
-                            RemainingChip(value = "${formatCleanNumber(abs(remProt))}P", color = AppColors.ProtOrange)
-                            RemainingChip(value = "${formatCleanNumber(abs(remCarbs))}G", color = AppColors.CarbsBlue)
-                            RemainingChip(value = "${formatCleanNumber(abs(remFat))}L", color = AppColors.FatPurple)
-                        } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            RemainingChip(
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (targets.kcal > 0) RemainingChip(
                                 value = if (remKcal >= 0) "$remKcal kcal" else "+${abs(remKcal)} kcal",
                                 color = if (remKcal >= 0) AppColors.KcalGreen else AppColors.DangerRed
                             )
-                            RemainingChip(
+                            if (targets.prot > 0) RemainingChip(
                                 value = if (remProt >= 0.0) "${formatCleanNumber(remProt)}P" else "+${formatCleanNumber(abs(remProt))}P",
                                 color = if (remProt >= 0.0) AppColors.ProtOrange else AppColors.DangerRed
                             )
-                            RemainingChip(
+                            if (targets.carbs > 0) RemainingChip(
                                 value = if (remCarbs >= 0.0) "${formatCleanNumber(remCarbs)}G" else "+${formatCleanNumber(abs(remCarbs))}G",
                                 color = if (remCarbs >= 0.0) AppColors.CarbsBlue else AppColors.DangerRed
                             )
-                            RemainingChip(
+                            if (targets.fat > 0) RemainingChip(
                                 value = if (remFat >= 0.0) "${formatCleanNumber(remFat)}L" else "+${formatCleanNumber(abs(remFat))}L",
                                 color = if (remFat >= 0.0) AppColors.FatPurple else AppColors.DangerRed
                             )
