@@ -56,6 +56,7 @@ fun NutritionAppRoot() {
 
     var nutriSubScreen by remember { mutableStateOf(NutritionSubScreen.DASHBOARD) }
     var showSettingsScreen by remember { mutableStateOf(false) }
+    var showNutritionSettings by remember { mutableStateOf(false) }
 
     var meals by remember { mutableStateOf(AppStorageManager.loadMeals(context)) }
     var favorites by remember { mutableStateOf(AppStorageManager.loadFavorites(context)) }
@@ -193,7 +194,7 @@ fun NutritionAppRoot() {
                                             mealToEdit = null
                                             nutriSubScreen = NutritionSubScreen.ADD_MEAL
                                         },
-                                        onOpenSettingsClick = { showSettingsScreen = true },
+                                        onOpenSettingsClick = { showNutritionSettings = true },
                                         onQuickAddFavorite = { favMeal: Meal ->
                                             meals = listOf(
                                                 favMeal.copy(
@@ -298,10 +299,16 @@ fun NutritionAppRoot() {
         }
     }
 
+    if (showNutritionSettings) {
+        NutritionSettingsDialog(
+            currentSettings = nutritionSettings,
+            onSaveSettings = { updated -> nutritionSettings = updated },
+            onDismiss = { showNutritionSettings = false }
+        )
+    }
+
     if (showSettingsScreen) {
         AppGlobalSettingsDialog(
-            nutritionSettings = nutritionSettings,
-            onSaveNutritionSettings = { updated -> nutritionSettings = updated },
             currentThemeIndex = nutritionSettings.themeIndex,
             onSelectTheme = { newThemeIdx ->
                 AppColors.currentPalette = AvailableThemes.getOrElse(newThemeIdx) { AvailableThemes.first() }

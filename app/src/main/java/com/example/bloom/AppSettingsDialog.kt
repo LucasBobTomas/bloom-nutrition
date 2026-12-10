@@ -80,8 +80,6 @@ internal fun colorToHsvArray(color: Color): FloatArray {
 
 @Composable
 fun AppGlobalSettingsDialog(
-    nutritionSettings: NutritionSettingsState,
-    onSaveNutritionSettings: (NutritionSettingsState) -> Unit,
     currentThemeIndex: Int,
     onSelectTheme: (Int) -> Unit,
     onReloadAllFromStorage: () -> Unit = {},
@@ -150,13 +148,6 @@ fun AppGlobalSettingsDialog(
                 contentPadding = PaddingValues(top = 18.dp, bottom = 36.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                item {
-                    NutritionProfileSection(
-                        currentSettings = nutritionSettings,
-                        onSaveSettings = onSaveNutritionSettings
-                    )
-                }
-
                 item {
                     Column(
                         modifier = Modifier

@@ -10,9 +10,9 @@ Il faut Android 11 ou plus récent.
 
 ## Premiers pas
 
-Au premier lancement, il n'y a aucun objectif et l'appli compte simplement ce que tu manges. Pour fixer des objectifs, ouvre les paramètres avec la roue crantée et remplis les calories, protéines, glucides et lipides que tu veux suivre. Ce que tu laisses vide n'a pas d'objectif.
+Au premier lancement, il n'y a aucun objectif et l'appli compte simplement ce que tu manges. Pour fixer des objectifs, touche la roue crantée de l'onglet Nutrition et remplis les calories, protéines, glucides et lipides que tu veux suivre. Ce que tu laisses vide n'a pas d'objectif.
 
-Les thèmes de couleur se choisissent sur la même page. Tu peux aussi créer le tien.
+Les thèmes de couleur et la sauvegarde sont dans la roue crantée de l'onglet Graphes, qui ouvre une page complète. Tu peux aussi créer ton thème.
 
 ## Ajouter un repas
 
