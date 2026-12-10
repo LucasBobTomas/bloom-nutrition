@@ -10,7 +10,7 @@ Il faut Android 11 ou plus récent.
 
 ## Premiers pas
 
-Au premier lancement, les objectifs sont vides et l'appli compte simplement ce que tu manges. Pour fixer des objectifs, ouvre les paramètres avec la roue crantée. Entre ton profil, ton activité et ce que tu vises (sèche, maintien ou masse), puis appuie sur Recalculer : l'appli propose des objectifs que tu peux corriger à la main avant d'enregistrer.
+Au premier lancement, il n'y a aucun objectif et l'appli compte simplement ce que tu manges. Pour fixer des objectifs, ouvre les paramètres avec la roue crantée et remplis les calories, protéines, glucides et lipides que tu veux suivre. Ce que tu laisses vide n'a pas d'objectif.
 
 Les thèmes de couleur se choisissent sur la même page. Tu peux aussi créer le tien.
 

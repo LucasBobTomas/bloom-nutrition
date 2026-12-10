@@ -301,12 +301,7 @@ fun NutritionAppRoot() {
     if (showSettingsScreen) {
         AppGlobalSettingsDialog(
             nutritionSettings = nutritionSettings,
-            onSaveNutritionSettings = { updated ->
-                nutritionSettings = updated.copy(isOnboarded = true)
-                if (updated.weightKg > 0.0) {
-                    recordWeightEntry(todayIso, updated.weightKg)
-                }
-            },
+            onSaveNutritionSettings = { updated -> nutritionSettings = updated },
             currentThemeIndex = nutritionSettings.themeIndex,
             onSelectTheme = { newThemeIdx ->
                 AppColors.currentPalette = AvailableThemes.getOrElse(newThemeIdx) { AvailableThemes.first() }
